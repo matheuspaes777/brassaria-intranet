@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brassaria Internacional</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topo">
+    <div class="container topo__inner">
+        <a href="#" class="logo">Brassaria <span>Internacional</span></a>
+        <nav aria-label="Principal">
+            <a href="#eventos">Eventos</a>
+            <a href="#bebidas">Bebidas</a>
+            <a href="#sobre">Sobre</a>
+            <a href="admin.html" class="btn btn--ghost">Admin</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="container">
+            <h1>Tradição cervejeira, paixão internacional.</h1>
+            <p>Conheça nossos rótulos, eventos e a nossa história.</p>
+            <form id="form-busca" class="busca" role="search">
+                <label for="busca" class="sr-only">Pesquisar bebidas e eventos</label>
+                <input id="busca" type="search" placeholder="Buscar bebidas ou eventos..." autocomplete="off">
+                <button type="submit" class="btn">Buscar</button>
+            </form>
+        </div>
+    </section>
+
+    <section id="resultados" class="secao container" hidden aria-live="polite">
+        <div class="secao__titulo">
+            <h2>Resultados da pesquisa</h2>
+            <button type="button" id="limpar-busca" class="btn btn--ghost">Limpar</button>
+        </div>
+        <div id="resultados-conteudo"></div>
+    </section>
+
+    <section id="eventos" class="secao container">
+        <h2>Próximos e recentes eventos</h2>
+        <div id="lista-eventos" class="grade"><p class="msg">Carregando...</p></div>
+    </section>
+
+    <section id="bebidas" class="secao container">
+        <h2>Nosso portfólio</h2>
+        <div id="lista-bebidas" class="grade"><p class="msg">Carregando...</p></div>
+    </section>
+
+    <section id="sobre" class="secao secao--escura">
+        <div class="container grade grade--3">
+            <article class="pilar">
+                <h3>Missão</h3>
+                <p>Produzir cervejas de excelência que unam a tradição europeia ao sabor brasileiro, proporcionando momentos memoráveis.</p>
+            </article>
+            <article class="pilar">
+                <h3>Visão</h3>
+                <p>Ser referência internacional em cervejas artesanais até 2030, reconhecida pela qualidade e inovação.</p>
+            </article>
+            <article class="pilar">
+                <h3>Valores</h3>
+                <ul>
+                    <li>Qualidade em cada gota</li>
+                    <li>Respeito às pessoas e ao meio ambiente</li>
+                    <li>Consumo responsável</li>
+                    <li>Inovação com tradição</li>
+                </ul>
+            </article>
+        </div>
+    </section>
+</main>
+
+<footer class="rodape">
+    <div class="container">© 2026 Brassaria Internacional · Beba com moderação.</div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

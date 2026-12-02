@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin · Brassaria Internacional</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topo">
+    <div class="container topo__inner">
+        <a href="index.html" class="logo">Brassaria <span>Admin</span></a>
+        <nav aria-label="Admin">
+            <a href="index.html">Ver site</a>
+            <span id="usuario-logado" hidden></span>
+            <button id="btn-sair" class="btn btn--ghost btn--pequeno" hidden>Sair</button>
+        </nav>
+    </div>
+</header>
+
+<main class="container secao">
+    <!-- LOGIN -->
+    <section id="tela-login" class="painel painel--login">
+        <h1>Acesso restrito</h1>
+        <form id="form-login" class="form">
+            <label>Login <input name="login" required autocomplete="username"></label>
+            <label>Senha <input name="senha" type="password" required autocomplete="current-password"></label>
+            <p id="erro-login" class="msg msg--erro" role="alert"></p>
+            <button type="submit" class="btn">Entrar</button>
+        </form>
+    </section>
+
+    <!-- PAINEL -->
+    <section id="tela-admin" hidden>
+        <div class="abas" role="tablist">
+            <button class="aba ativa" role="tab" data-aba="bebidas" aria-selected="true">Bebidas</button>
+            <button class="aba" role="tab" data-aba="eventos" aria-selected="false">Eventos</button>
+        </div>
+        <p id="aviso" class="aviso" role="status" hidden></p>
+
+        <div id="aba-bebidas" class="admin-grid">
+            <form id="form-bebidas" class="form painel">
+                <h2 data-titulo>Nova bebida</h2>
+                <input type="hidden" name="itemId">
+                <label>Nome * <input name="nome" required maxlength="255"></label>
+                <label>Tipo <input name="tipo" maxlength="255" placeholder="IPA, Pilsen, Stout..."></label>
+                <label>Teor alcoólico (%) <input name="teorAlcoolico" type="number" step="0.1" min="0" max="100"></label>
+                <label>Descrição <textarea name="descricao" rows="4" maxlength="1000"></textarea></label>
+                <label>Imagem <input name="imagem" type="file" accept="image/jpeg,image/png,image/gif,image/webp"></label>
+                <img data-preview class="preview" alt="Imagem atual" hidden>
+                <div class="form__acoes">
+                    <button type="submit" class="btn">Salvar</button>
+                    <button type="button" class="btn btn--ghost" data-cancelar>Cancelar</button>
+                </div>
+            </form>
+            <div class="painel">
+                <h2>Bebidas cadastradas</h2>
+                <div id="lista-bebidas"></div>
+            </div>
+        </div>
+
+        <div id="aba-eventos" class="admin-grid" hidden>
+            <form id="form-eventos" class="form painel">
+                <h2 data-titulo>Novo evento</h2>
+                <input type="hidden" name="itemId">
+                <label>Título * <input name="titulo" required maxlength="255"></label>
+                <label>Data * <input name="dataEvento" type="date" required></label>
+                <label>Descrição <textarea name="descricao" rows="4" maxlength="1000"></textarea></label>
+                <label>Imagem <input name="imagem" type="file" accept="image/jpeg,image/png,image/gif,image/webp"></label>
+                <img data-preview class="preview" alt="Imagem atual" hidden>
+                <div class="form__acoes">
+                    <button type="submit" class="btn">Salvar</button>
+                    <button type="button" class="btn btn--ghost" data-cancelar>Cancelar</button>
+                </div>
+            </form>
+            <div class="painel">
+                <h2>Eventos cadastrados</h2>
+                <div id="lista-eventos"></div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script src="admin.js"></script>
+</body>
+</html>
