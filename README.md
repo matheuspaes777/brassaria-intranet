@@ -3,9 +3,15 @@
 Projeto acadêmico: Spring Boot 3 (Java 17) + JPA/H2 + front-end HTML/CSS/JS puro.
 
 ## Como rodar
+
+### Opção 1: sem instalar nada (Windows, para apresentação)
+Baixe **Brassaria-Apresentacao.zip** em [Releases](https://github.com/matheuspaes777/brassaria-intranet/releases/latest), extraia e dê dois cliques em `INICIAR.bat`. O Java já vem embutido; o navegador abre sozinho.
+
+### Opção 2: pelo código (precisa só do JDK 17+, o Maven baixa sozinho)
 ```bash
-mvn spring-boot:run      # requer JDK 17+ e Maven
-mvn test                 # testes da API
+mvnw.cmd spring-boot:run     # Windows
+./mvnw spring-boot:run       # Linux/Mac
+mvnw.cmd test                # testes da API
 ```
 - Site: http://localhost:8080
 - Admin: http://localhost:8080/admin.html — login **admin** / senha **admin123**
