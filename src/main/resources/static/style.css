@@ -40,12 +40,15 @@ h1, h2, h3 { line-height: 1.2; }
 
 /* Botões */
 .btn {
-    background: var(--cor-primaria); color: #fff; border: 2px solid var(--cor-primaria);
+    background: var(--cor-primaria-escura); color: #fff; border: 2px solid var(--cor-primaria-escura);
     padding: 10px 18px; border-radius: var(--raio); font: inherit; font-weight: 600;
     cursor: pointer; text-decoration: none; display: inline-block;
 }
-.btn:hover { background: var(--cor-primaria-escura); border-color: var(--cor-primaria-escura); }
-.btn--ghost { background: transparent; color: var(--cor-primaria); }
+.btn:hover { background: #6b4e06; border-color: #6b4e06; }
+.btn--ghost { background: transparent; color: var(--cor-primaria-escura); }
+/* no topo escuro o dourado claro tem contraste; o escuro não */
+.topo .btn--ghost { color: var(--cor-primaria); border-color: var(--cor-primaria); }
+.topo nav a.btn:hover, .topo .btn--ghost:hover { color: #fff; background: var(--cor-primaria-escura); }
 .btn--ghost:hover { color: #fff; }
 .btn--perigo { background: var(--cor-erro); border-color: var(--cor-erro); }
 .btn--perigo:hover { background: #8c1d17; border-color: #8c1d17; }
@@ -117,10 +120,10 @@ h1, h2, h3 { line-height: 1.2; }
 .abas { display: flex; gap: 8px; margin-bottom: 20px; }
 .aba {
     font: inherit; font-weight: 600; padding: 10px 20px; cursor: pointer;
-    border: 2px solid var(--cor-primaria); border-radius: var(--raio);
-    background: transparent; color: var(--cor-primaria);
+    border: 2px solid var(--cor-primaria-escura); border-radius: var(--raio);
+    background: transparent; color: var(--cor-primaria-escura);
 }
-.aba.ativa { background: var(--cor-primaria); color: #fff; }
+.aba.ativa { background: var(--cor-primaria-escura); color: #fff; }
 
 .admin-grid { display: grid; gap: 24px; grid-template-columns: minmax(280px, 1fr) 2fr; align-items: start; }
 @media (max-width: 860px) { .admin-grid { grid-template-columns: 1fr; } }
