@@ -46,7 +46,7 @@ mvnw.cmd test                # testes da API (usam H2 em memória, sem precisar 
 - Site: http://localhost:8080
 - Login: http://localhost:8080/login.html (contas acima)
 
-Para outro endereço de banco, defina as variáveis `DB_URL`, `DB_USER` e `DB_PASSWORD`.
+Para outro endereço de banco, defina as variáveis `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` e `DB_PASSWORD`.
 
 ## Arquitetura
 ```
