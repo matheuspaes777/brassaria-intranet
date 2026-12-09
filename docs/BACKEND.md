@@ -23,9 +23,11 @@ Navegador (fetch) → AuthInterceptor → Controller → Service → Repository 
 
 ```
 usuario (id, nome, login ÚNICO, senha[hash], perfil)
-bebida  (id, nome, tipo, teor_alcoolico, descricao, imagem_url)
+bebida  (id, nome, tipo, teor_alcoolico, descricao, imagem_url, preco)
 evento  (id, titulo, descricao, data_evento, imagem_url, data_cadastro)
 institucional (id, chave ÚNICA, titulo, texto)
+pedido      (id, usuario_id → usuario, criado_em)                         N:1
+item_pedido (id, pedido_id → pedido, bebida_id → bebida, quantidade, preco_unitario)   1:N
 
 favorito  (bebida_id → bebida, usuario_id → usuario)   N:N
 inscricao (evento_id → evento, usuario_id → usuario)   N:N
@@ -70,11 +72,26 @@ O cadastro público sempre cria `CLIENTE`. Em `/api/minha-conta`, o id vem da se
 5. No commit, o Hibernate faz `INSERT INTO inscricao`.
 6. Resposta **204 No Content**.
 
+## Compra (carrinho e pedidos)
+
+O carrinho fica só no navegador. Ao finalizar, o front envia `POST /api/minha-conta/pedidos` com **o id e a quantidade** de cada bebida.
+
+1. `AuthInterceptor`: exige login.
+2. `@Valid` confere o `PedidoRequest`: carrinho não vazio, quantidade de 1 a 99 e confirmação de maioridade.
+3. `PedidoService` (`@Transactional`): busca cada bebida no banco e usa **o preço do servidor**, nunca o da tela, para o cliente não conseguir alterar valores.
+4. `cascade = ALL` grava o pedido e os itens juntos: ou salva tudo, ou nada.
+5. Resposta **201** com o total. O admin vê os pedidos em `GET /api/admin/pedidos`.
+
+**Por que `preco_unitario` no item?** Para o pedido antigo não mudar quando o preço mudar.
+**Por que `BigDecimal`?** `double` erra centavos.
+**Excluir bebida já vendida?** O sistema recusa com **409**, para não quebrar o histórico.
+Não há pagamento: o pedido é registrado para retirada.
+
 ## 6. Erros e status HTTP
 
 `TratadorDeErros` (`@RestControllerAdvice`) padroniza `{ "status": 404, "mensagem": "Evento não encontrado" }`.
 
-200 OK · 201 criado · 204 sem conteúdo · 400 validação · 401 sem login · 403 sem permissão · 404 não existe · 409 login em uso · 413 imagem grande.
+200 OK · 201 criado · 204 sem conteúdo · 400 validação · 401 sem login · 403 sem permissão · 404 não existe · 409 login em uso ou bebida já vendida · 413 imagem grande.
 
 ## 7. Upload de imagem
 
@@ -101,6 +118,7 @@ Todos em `src/main/java/com/brassaria/intranet/`.
 | `Bebida` | Item do portfólio; guarda quem favoritou (N:N, tabela `favorito`). |
 | `Evento` | Evento da empresa; guarda os inscritos (N:N, tabela `inscricao`) e a data de cadastro. |
 | `Institucional` | Textos de destaque, Missão, Visão e Valores. |
+| `Pedido`, `ItemPedido` | A compra e suas linhas (bebida, quantidade e preço pago). |
 
 ### repository (acesso ao banco)
 Interfaces que estendem `JpaRepository`: já vêm com `save`, `findById`, `findAll` e `delete`. O Spring cria a implementação.
@@ -111,6 +129,7 @@ Interfaces que estendem `JpaRepository`: já vêm com `save`, `findById`, `findA
 | `BebidaRepository` | buscar por parte do nome, favoritas de um usuário |
 | `EventoRepository` | 3 últimos cadastrados, por título, inscritos de um usuário, eventos com participantes |
 | `InstitucionalRepository` | textos na ordem do id |
+| `PedidoRepository` | pedidos de um cliente, todos os pedidos, saber se a bebida já foi vendida |
 
 ### dto (o que trafega na API)
 | Arquivo | O que faz |
@@ -122,6 +141,7 @@ Interfaces que estendem `JpaRepository`: já vêm com `save`, `findById`, `findA
 | `MinhaContaResponse` | Ids das favoritas e dos eventos do usuário. |
 | `ResumoResponse` | Números do painel do administrador. |
 | `PesquisaResponse` | Resultado da busca: bebidas e eventos. |
+| `PedidoRequest`, `PedidoResponse` | Itens do carrinho na entrada; pedido com total na saída. |
 | `ErroResponse` | Formato padrão de erro. |
 
 ### service (regras de negócio)
@@ -131,6 +151,7 @@ Interfaces que estendem `JpaRepository`: já vêm com `save`, `findById`, `findA
 | `BebidaService`, `EventoService` | Listar, pesquisar, criar, alterar, excluir e trocar imagem; lançam 404 se não existir. |
 | `MinhaContaService` | Favoritar e se inscrever, sem duplicar. |
 | `AdminService` | Monta o resumo do painel. |
+| `PedidoService` | Registra a compra com o preço do banco e lista os pedidos. |
 | `InstitucionalService` | Lista os textos. |
 | `FileStorageService` | Valida, salva e apaga arquivos de imagem. |
 

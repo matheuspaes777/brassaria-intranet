@@ -1,10 +1,10 @@
-INSERT INTO bebida (nome, tipo, teor_alcoolico, descricao, imagem_url) VALUES
-('Pilsen Clássica', 'Cerveja Pilsen', 4.8, 'Leve, dourada e refrescante. A receita da casa, para apreciar com moderação.', '/img/pilsen.jpg'),
-('Weiss de Trigo', 'Cerveja Weiss', 5.2, 'Trigo, notas de banana e cravo, com corpo macio.', '/img/weiss.jpg'),
-('IPA Tropical', 'Cerveja IPA', 6.5, 'Amargor marcante e aroma de frutas tropicais.', '/img/ipa.jpg'),
-('Kombucha Original', 'Kombucha', 0.0, 'Chá fermentado, naturalmente gaseificado e sem álcool.', '/img/kombucha.jpg'),
-('Água Tônica Botânica', 'Água tônica', 0.0, 'Infusão de botânicos com baixo açúcar, sem álcool.', '/img/tonica.jpg'),
-('Cidra de Maçã', 'Cidra', 4.5, 'Maçãs selecionadas, leve e frutada.', '/img/cidra.jpg');
+INSERT INTO bebida (nome, tipo, teor_alcoolico, descricao, imagem_url, preco) VALUES
+('Pilsen Clássica', 'Cerveja Pilsen', 4.8, 'Leve, dourada e refrescante. A receita da casa, para apreciar com moderação.', '/img/pilsen.jpg', 12.90),
+('Weiss de Trigo', 'Cerveja Weiss', 5.2, 'Trigo, notas de banana e cravo, com corpo macio.', '/img/weiss.jpg', 14.90),
+('IPA Tropical', 'Cerveja IPA', 6.5, 'Amargor marcante e aroma de frutas tropicais.', '/img/ipa.jpg', 16.90),
+('Kombucha Original', 'Kombucha', 0.0, 'Chá fermentado, naturalmente gaseificado e sem álcool.', '/img/kombucha.jpg', 11.50),
+('Água Tônica Botânica', 'Água tônica', 0.0, 'Infusão de botânicos com baixo açúcar, sem álcool.', '/img/tonica.jpg', 8.90),
+('Cidra de Maçã', 'Cidra', 4.5, 'Maçãs selecionadas, leve e frutada.', '/img/cidra.jpg', 13.90);
 
 INSERT INTO institucional (chave, titulo, texto) VALUES
 ('destaque', '780 anos de história', 'Há 780 anos a Brassaria Internacional reúne pessoas em torno de boas bebidas. Em 2026 celebramos com um brinde à saúde: com ou sem álcool, aproveite com consciência.'),

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrinho · Brassaria Internacional</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Young+Serif&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topo">
+    <div class="container topo__inner">
+        <a href="index.html" class="logo">Brassaria <span>Internacional</span></a>
+        <nav aria-label="Principal">
+            <a href="index.html#bebidas">Continuar comprando</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container secao">
+    <div class="secao__titulo"><h2>Seu carrinho</h2></div>
+    <p id="aviso" class="aviso" role="status" hidden></p>
+    <div id="carrinho"><p class="msg">Carregando...</p></div>
+
+    <form id="form-pedido" class="form finalizar" hidden>
+        <label class="finalizar__idade"><input type="checkbox" name="maiorDeIdade" required> Tenho 18 anos ou mais</label>
+        <p class="msg">Sem pagamento pelo site: você paga ao retirar o pedido.</p>
+        <button type="submit" class="btn">Finalizar pedido</button>
+    </form>
+
+    <section id="meus-pedidos" hidden>
+        <h3 class="subtitulo">Meus pedidos</h3>
+        <div id="lista-pedidos"></div>
+    </section>
+</main>
+
+<script src="common.js"></script>
+<script src="carrinho.js"></script>
+</body>
+</html>

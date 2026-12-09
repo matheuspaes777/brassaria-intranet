@@ -148,6 +148,16 @@ h1, h2, h3 { font-family: var(--titulo); font-weight: 400; line-height: 1.12; }
 .aviso--erro { background: #f8e4e2; color: var(--erro); border-color: var(--erro); }
 .aviso--flutuante { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 20; margin: 0; width: max-content; max-width: calc(100% - 32px); }
 
+/* Preço e carrinho */
+.card__corpo .preco { margin-top: auto; font: 400 1.35rem var(--titulo); color: var(--tinta); }
+.card .preco + .card__acao { margin-top: 0; }
+.rolagem { overflow-x: auto; }
+.qtd { width: 76px; min-height: 40px; padding: 6px 8px; font: inherit; border: 1px solid #a9b2ab; border-radius: var(--raio); }
+.total { text-align: right; font-size: 1.2rem; margin-top: 16px; }
+.total strong { font: 400 1.8rem var(--titulo); }
+.finalizar { align-items: flex-end; margin-top: 16px; }
+.form .finalizar__idade { flex-direction: row; align-items: center; min-height: 44px; }
+
 /* Login */
 .entrada { display: grid; grid-template-columns: 1.1fr 1fr; min-height: 100vh; }
 .entrada__foto { width: 100%; height: 100%; max-height: 100vh; object-fit: cover; position: sticky; top: 0; }

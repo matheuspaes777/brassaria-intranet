@@ -1,5 +1,10 @@
 package com.brassaria.intranet.controller;
 
+import com.brassaria.intranet.dto.PedidoRequest;
+import com.brassaria.intranet.dto.PedidoResponse;
+import com.brassaria.intranet.service.PedidoService;
+import jakarta.validation.Valid;
+import java.util.List;
 import com.brassaria.intranet.config.AreaLogada;
 import com.brassaria.intranet.dto.MinhaContaResponse;
 import com.brassaria.intranet.service.MinhaContaService;
@@ -15,6 +20,18 @@ import org.springframework.web.bind.annotation.*;
 public class MinhaContaController {
 
     private final MinhaContaService service;
+    private final PedidoService pedidos;
+
+    @PostMapping("/pedidos")
+    @ResponseStatus(HttpStatus.CREATED)
+    public PedidoResponse comprar(@RequestAttribute Long usuarioId, @Valid @RequestBody PedidoRequest request) {
+        return pedidos.criar(usuarioId, request);
+    }
+
+    @GetMapping("/pedidos")
+    public List<PedidoResponse> meusPedidos(@RequestAttribute Long usuarioId) {
+        return pedidos.doUsuario(usuarioId);
+    }
 
     @GetMapping
     public MinhaContaResponse resumo(@RequestAttribute Long usuarioId) {

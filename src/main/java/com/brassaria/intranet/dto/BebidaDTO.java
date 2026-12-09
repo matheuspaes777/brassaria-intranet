@@ -1,5 +1,7 @@
 package com.brassaria.intranet.dto;
 
+import jakarta.validation.constraints.Digits;
+import java.math.BigDecimal;
 import com.brassaria.intranet.model.Bebida;
 import jakarta.validation.constraints.*;
 
@@ -9,10 +11,11 @@ public record BebidaDTO(
         String tipo,
         @PositiveOrZero @Max(100) Double teorAlcoolico,
         @Size(max = 1000) String descricao,
-        String imagemUrl) {
+        String imagemUrl,
+        @PositiveOrZero(message = "Preço não pode ser negativo") @Digits(integer = 6, fraction = 2) BigDecimal preco) {
 
     public static BebidaDTO from(Bebida b) {
-        return new BebidaDTO(b.getId(), b.getNome(), b.getTipo(), b.getTeorAlcoolico(), b.getDescricao(), b.getImagemUrl());
+        return new BebidaDTO(b.getId(), b.getNome(), b.getTipo(), b.getTeorAlcoolico(), b.getDescricao(), b.getImagemUrl(), b.getPreco());
     }
 
     // imagemUrl não é aplicada: só muda pelo endpoint de upload
@@ -21,5 +24,6 @@ public record BebidaDTO(
         b.setTipo(tipo);
         b.setTeorAlcoolico(teorAlcoolico);
         b.setDescricao(descricao);
+        b.setPreco(preco);
     }
 }

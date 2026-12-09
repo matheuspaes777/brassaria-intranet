@@ -10,8 +10,8 @@ Projeto acadêmico: Spring Boot 3.3.5 (Java 17) + JPA/Hibernate + PostgreSQL 16 
 
 ## Funcionalidades
 - Home com os 3 últimos eventos, portfólio com filtros, pesquisa, Missão/Visão/Valores.
-- **Cliente:** cria conta, favorita bebidas e se inscreve em eventos.
-- **Admin:** cadastra bebidas e eventos com imagem e acompanha as inscrições.
+- **Cliente:** cria conta, compra pelo carrinho (pagamento na retirada), favorita bebidas e se inscreve em eventos.
+- **Admin:** cadastra bebidas e eventos com imagem e acompanha as inscrições e os pedidos.
 
 ## Contas de demonstração
 | Perfil | Login | Senha |
@@ -50,7 +50,7 @@ Para outro endereço de banco, defina as variáveis `DB_HOST`, `DB_PORT`, `DB_NA
 
 ## Arquitetura
 ```
-model/       Entidades JPA: Bebida, Evento, Usuario, Institucional (favorito e inscricao são N:N)
+model/       Entidades JPA: Bebida, Evento, Usuario, Institucional, Pedido, ItemPedido (favorito e inscricao são N:N)
 repository/  Spring Data JPA
 dto/         Records de entrada/saída (validação com Bean Validation)
 service/     Regras de negócio + FileStorageService (upload em /uploads)
@@ -67,7 +67,8 @@ static/      index.html, login.html, admin.html, JS, CSS e img/ (fotos do Unspla
 | POST | `/api/auth/logout` | token |
 | GET | `/api/minha-conta` → favoritas e inscrições | logado |
 | PUT, DELETE | `/api/minha-conta/favoritas/{id}`, `/api/minha-conta/eventos/{id}` | logado |
-| GET | `/api/admin/resumo` | admin |
+| POST, GET | `/api/minha-conta/pedidos` → comprar e ver os próprios pedidos | logado |
+| GET | `/api/admin/resumo`, `/api/admin/pedidos` | admin |
 | GET | `/api/bebidas[?nome=]`, `/api/bebidas/{id}` | público |
 | POST, PUT, DELETE | `/api/bebidas`, `/api/bebidas/{id}` (JSON) | admin |
 | POST | `/api/bebidas/{id}/imagem` (multipart, campo `imagem`) | admin |

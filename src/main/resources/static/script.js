@@ -35,6 +35,8 @@ function cardBebida(b) {
             <span class="card__meta">${esc(b.tipo)}${teor}</span>
             <h3>${esc(b.nome)}</h3>
             <p>${esc(b.descricao)}</p>
+            ${b.preco != null ? `<p class="preco">${formatarPreco(b.preco)}</p>
+            <button type="button" class="btn btn--pequeno card__acao" data-comprar="${b.id}">Adicionar ao carrinho</button>` : ''}
             <button type="button" class="favorito" data-bebida="${b.id}" aria-pressed="${favorita}"
                     aria-label="${favorita ? 'Remover dos' : 'Adicionar aos'} favoritos: ${esc(b.nome)}">${favorita ? '♥ Favorita' : '♡ Favoritar'}</button>
         </div>
@@ -142,6 +144,11 @@ async function alternar(tipo, id) {
 document.querySelector('main').addEventListener('click', (ev) => {
     const botao = ev.target.closest('button');
     if (!botao) return;
+    if (botao.dataset.comprar) {
+        carrinho.adicionar(botao.dataset.comprar);
+        contarCarrinho();
+        avisar('Adicionada ao carrinho.');
+    }
     if (botao.dataset.evento) alternar('eventos', Number(botao.dataset.evento));
     if (botao.dataset.bebida) alternar('favoritas', Number(botao.dataset.bebida));
     if (botao.dataset.filtro) {
@@ -185,6 +192,13 @@ $('form-busca').addEventListener('submit', async (ev) => {
     if (!$('resultados').hidden) $('resultados').scrollIntoView({ behavior: 'smooth' });
 });
 $('limpar-busca').addEventListener('click', limparBusca);
+
+function contarCarrinho() {
+    const n = carrinho.total();
+    $('link-carrinho').textContent = n ? `Carrinho (${n})` : 'Carrinho';
+}
+// voltar do carrinho pelo botão do navegador também atualiza o número
+addEventListener('pageshow', contarCarrinho);
 
 montarConta();
 carregarCatalogo();

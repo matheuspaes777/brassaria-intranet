@@ -1,5 +1,6 @@
 package com.brassaria.intranet.model;
 
+import java.math.BigDecimal;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -25,6 +26,9 @@ public class Bebida {
     private String descricao;
 
     private String imagemUrl;
+
+    // BigDecimal: dinheiro não pode usar double (erro de arredondamento)
+    private BigDecimal preco;
 
     // N:N: um cliente favorita várias bebidas e uma bebida é favorita de vários clientes
     @ManyToMany

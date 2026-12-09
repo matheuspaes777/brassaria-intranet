@@ -5,10 +5,10 @@ if (sessao.obter()?.perfil !== 'ADMIN') location.replace('login.html');
 const ENTIDADES = {
     bebidas: {
         singular: 'bebida', novo: 'Nova bebida', editar: 'Editar bebida',
-        campos: ['nome', 'tipo', 'teorAlcoolico', 'descricao'],
-        numericos: ['teorAlcoolico'],
+        campos: ['nome', 'tipo', 'teorAlcoolico', 'preco', 'descricao'],
+        numericos: ['teorAlcoolico', 'preco'],
         nome: (b) => b.nome,
-        detalhe: (b) => [b.tipo, b.teorAlcoolico != null ? `${b.teorAlcoolico}%` : ''].filter(Boolean).join(' · '),
+        detalhe: (b) => [b.tipo, b.teorAlcoolico != null ? `${b.teorAlcoolico}%` : '', b.preco != null ? formatarPreco(b.preco) : ''].filter(Boolean).join(' · '),
     },
     eventos: {
         singular: 'evento', novo: 'Novo evento', editar: 'Editar evento',
@@ -62,6 +62,17 @@ function avisar(texto, erro = false) {
     el.hidden = false;
     clearTimeout(avisar.t);
     avisar.t = setTimeout(() => (el.hidden = true), 4000);
+}
+
+// ---------- Pedidos ----------
+async function carregarPedidos() {
+    const el = document.getElementById('pedidos');
+    try {
+        const pedidos = await apiAdmin('/admin/pedidos');
+        el.innerHTML = pedidos.length ? tabelaPedidos(pedidos, true) : '<p class="msg">Nenhum pedido ainda.</p>';
+    } catch (err) {
+        el.innerHTML = `<p class="msg msg--erro">${esc(err.message)}</p>`;
+    }
 }
 
 // ---------- Listagem ----------
@@ -185,6 +196,7 @@ Object.keys(ENTIDADES).forEach((tipo) => {
 });
 
 document.querySelectorAll('.aba').forEach((aba) => aba.addEventListener('click', () => {
+    if (aba.dataset.aba === 'pedidos') carregarPedidos();
     document.querySelectorAll('.aba').forEach((a) => {
         const ativa = a === aba;
         a.classList.toggle('ativa', ativa);
@@ -195,3 +207,4 @@ document.querySelectorAll('.aba').forEach((aba) => aba.addEventListener('click',
 
 Object.keys(ENTIDADES).forEach(listar);
 carregarResumo();
+carregarPedidos();

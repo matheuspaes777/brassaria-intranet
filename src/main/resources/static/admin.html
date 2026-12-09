@@ -28,11 +28,17 @@
             <button class="aba ativa" role="tab" data-aba="resumo" aria-selected="true">Visão geral</button>
             <button class="aba" role="tab" data-aba="bebidas" aria-selected="false">Bebidas</button>
             <button class="aba" role="tab" data-aba="eventos" aria-selected="false">Eventos</button>
+            <button class="aba" role="tab" data-aba="pedidos" aria-selected="false">Pedidos</button>
         </div>
         <p id="aviso" class="aviso" role="status" hidden></p>
 
         <div id="aba-resumo">
             <div id="resumo"><p class="msg">Carregando...</p></div>
+        </div>
+
+        <div id="aba-pedidos" class="painel" hidden>
+            <h2>Pedidos dos clientes</h2>
+            <div id="pedidos"><p class="msg">Carregando...</p></div>
         </div>
 
         <div id="aba-bebidas" class="admin-grid" hidden>
@@ -42,6 +48,7 @@
                 <label>Nome * <input name="nome" required maxlength="255"></label>
                 <label>Tipo <input name="tipo" maxlength="255" placeholder="IPA, Pilsen, Stout..."></label>
                 <label>Teor alcoólico (%) <input name="teorAlcoolico" type="number" step="0.1" min="0" max="100"></label>
+                <label>Preço (R$) <input name="preco" type="number" step="0.01" min="0"></label>
                 <label>Descrição <textarea name="descricao" rows="4" maxlength="1000"></textarea></label>
                 <label>Imagem <input name="imagem" type="file" accept="image/jpeg,image/png,image/gif,image/webp"></label>
                 <img data-preview class="preview" alt="Imagem atual" hidden>

@@ -121,6 +121,35 @@ class ApiTest {
     }
 
     @Test
+    void clienteCompraEPrecoVemDoServidor() throws Exception {
+        String corpo = mvc.perform(post("/api/auth/cadastro").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"nome\":\"Caio\",\"login\":\"caio.compra\",\"senha\":\"segredo1\"}"))
+                .andReturn().getResponse().getContentAsString();
+        String cliente = "Bearer " + json.readTree(corpo).get("token").asText();
+        String pedido = "{\"itens\":[{\"bebidaId\":1,\"quantidade\":2}],\"maiorDeIdade\":true}";
+
+        mvc.perform(post("/api/minha-conta/pedidos").contentType(MediaType.APPLICATION_JSON).content(pedido))
+                .andExpect(status().isUnauthorized());
+        for (String invalido : new String[]{
+                pedido.replace("true", "false"), pedido.replace("2}", "0}"), "{\"itens\":[],\"maiorDeIdade\":true}"}) {
+            mvc.perform(post("/api/minha-conta/pedidos").header("Authorization", cliente)
+                    .contentType(MediaType.APPLICATION_JSON).content(invalido)).andExpect(status().isBadRequest());
+        }
+        mvc.perform(post("/api/minha-conta/pedidos").header("Authorization", cliente)
+                        .contentType(MediaType.APPLICATION_JSON).content(pedido))
+                .andExpect(status().isCreated()).andExpect(jsonPath("$.total").value(25.80));
+        mvc.perform(get("/api/minha-conta/pedidos").header("Authorization", cliente))
+                .andExpect(jsonPath("$", hasSize(1)))
+                .andExpect(jsonPath("$[0].itens[0].bebida").value("Pilsen Clássica"));
+
+        mvc.perform(get("/api/admin/pedidos").header("Authorization", cliente)).andExpect(status().isForbidden());
+        String admin = "Bearer " + token();
+        mvc.perform(get("/api/admin/pedidos").header("Authorization", admin))
+                .andExpect(jsonPath("$[0].cliente").value("Caio"));
+        mvc.perform(delete("/api/bebidas/1").header("Authorization", admin)).andExpect(status().isConflict());
+    }
+
+    @Test
     void crudBebidaComUpload() throws Exception {
         String auth = "Bearer " + token();
         String criado = mvc.perform(post("/api/bebidas").header("Authorization", auth)

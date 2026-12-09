@@ -1,5 +1,6 @@
 package com.brassaria.intranet.service;
 
+import com.brassaria.intranet.repository.PedidoRepository;
 import com.brassaria.intranet.dto.BebidaDTO;
 import com.brassaria.intranet.model.Bebida;
 import com.brassaria.intranet.repository.BebidaRepository;
@@ -18,6 +19,7 @@ public class BebidaService {
 
     private final BebidaRepository repo;
     private final FileStorageService storage;
+    private final PedidoRepository pedidos;
 
     public List<BebidaDTO> listar() {
         return repo.findAll().stream().map(BebidaDTO::from).toList();
@@ -47,6 +49,9 @@ public class BebidaService {
     @Transactional
     public void deletar(Long id) {
         Bebida b = obter(id);
+        // apagar uma bebida vendida quebraria o histórico dos pedidos
+        if (pedidos.existsByItensBebidaId(id))
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Bebida já tem pedidos e não pode ser excluída");
         repo.delete(b);
         storage.remover(b.getImagemUrl());
     }
