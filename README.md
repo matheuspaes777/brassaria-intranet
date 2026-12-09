@@ -9,7 +9,7 @@ Projeto acadêmico: Spring Boot 3.3.5 (Java 17) + JPA/Hibernate + PostgreSQL 16 
 **[Explicação completa do back-end](docs/BACKEND.md)**
 
 ## Funcionalidades
-- Home com os 3 últimos eventos, portfólio com filtros, pesquisa, Missão/Visão/Valores e garrafa em 3D.
+- Home com os 3 últimos eventos, portfólio com filtros, pesquisa, Missão/Visão/Valores.
 - **Cliente:** cria conta, favorita bebidas e se inscreve em eventos.
 - **Admin:** cadastra bebidas e eventos com imagem e acompanha as inscrições.
 
@@ -56,7 +56,7 @@ dto/         Records de entrada/saída (validação com Bean Validation)
 service/     Regras de negócio + FileStorageService (upload em /uploads)
 controller/  Endpoints REST
 config/      Segurança (interceptor, perfis, BCrypt), uploads e contas iniciais
-static/      index.html, login.html, admin.html, JS, CSS, cena3d.js (three.js) e img/
+static/      index.html, login.html, admin.html, JS e CSS (fotos do Unsplash, licença livre)
 ```
 
 ## API

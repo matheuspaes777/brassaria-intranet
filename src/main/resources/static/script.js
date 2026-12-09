@@ -4,16 +4,16 @@ let bebidas = [];
 let filtro = 'todas';
 let conta = { favoritas: [], eventos: [] };
 
-function imagem(url, alt, icone) {
-    return url
+function imagem(url, alt) {
+    return `<div class="card__foto">${url
         ? `<img class="card__img" src="${esc(url)}" alt="${esc(alt)}" loading="lazy">`
-        : `<div class="card__img card__img--vazia" aria-hidden="true">${icone}</div>`;
+        : '<div class="card__img card__img--vazia" aria-hidden="true">Brassaria</div>'}</div>`;
 }
 
 function cardEvento(e) {
     const inscrito = conta.eventos.includes(e.id);
     return `<article class="card">
-        ${imagem(e.imagemUrl, e.titulo, '🎉')}
+        ${imagem(e.imagemUrl, e.titulo)}
         <div class="card__corpo">
             <span class="card__meta">${formatarData(e.dataEvento)}</span>
             <h3>${esc(e.titulo)}</h3>
@@ -30,13 +30,13 @@ function cardBebida(b) {
     const teor = b.teorAlcoolico === 0 ? ' <span class="etiqueta">Sem álcool</span>'
         : b.teorAlcoolico != null ? ` · ${b.teorAlcoolico}% álcool` : '';
     return `<article class="card">
-        ${imagem(b.imagemUrl, b.nome, '🍺')}
-        <button type="button" class="favorito" data-bebida="${b.id}" aria-pressed="${favorita}"
-                aria-label="${favorita ? 'Remover dos' : 'Adicionar aos'} favoritos: ${esc(b.nome)}">${favorita ? '♥' : '♡'}</button>
+        ${imagem(b.imagemUrl, b.nome)}
         <div class="card__corpo">
             <span class="card__meta">${esc(b.tipo)}${teor}</span>
             <h3>${esc(b.nome)}</h3>
             <p>${esc(b.descricao)}</p>
+            <button type="button" class="favorito" data-bebida="${b.id}" aria-pressed="${favorita}"
+                    aria-label="${favorita ? 'Remover dos' : 'Adicionar aos'} favoritos: ${esc(b.nome)}">${favorita ? '♥ Favorita' : '♡ Favoritar'}</button>
         </div>
     </article>`;
 }

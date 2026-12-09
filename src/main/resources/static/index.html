@@ -4,13 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Brassaria Internacional</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Young+Serif&display=swap">
     <link rel="stylesheet" href="style.css">
-    <script type="importmap">
-    { "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-    } }
-    </script>
 </head>
 <body>
 <header class="topo">
@@ -27,21 +23,17 @@
 
 <main>
     <section class="hero">
-        <div class="container hero__grade">
-            <div>
-                <p class="selo">1246 · 2026</p>
-                <h1 id="destaque-titulo">Brassaria Internacional</h1>
-                <p id="destaque-texto">Carregando...</p>
-                <form id="form-busca" class="busca" role="search">
-                    <label for="busca" class="sr-only">Pesquisar bebidas e eventos</label>
-                    <input id="busca" type="search" placeholder="Buscar bebidas ou eventos..." autocomplete="off">
-                    <button type="submit" class="btn">Buscar</button>
-                </form>
-            </div>
-            <div id="palco" class="palco" role="img" aria-label="Garrafa da Brassaria em 3D; arraste para girar">
-                <img src="img/hero.png" alt="">
-            </div>
+        <div class="hero__texto">
+            <p class="hero__linha">Cervejaria desde 1246</p>
+            <h1 id="destaque-titulo">Brassaria Internacional</h1>
+            <p id="destaque-texto">Carregando...</p>
+            <form id="form-busca" class="busca" role="search">
+                <label for="busca" class="sr-only">Pesquisar bebidas e eventos</label>
+                <input id="busca" type="search" placeholder="Buscar bebidas ou eventos" autocomplete="off">
+                <button type="submit" class="btn">Buscar</button>
+            </form>
         </div>
+        <img class="hero__foto" src="https://images.unsplash.com/photo-1777558578003-e65755409d8e?auto=format&fit=crop&q=75&w=1100&h=1100" alt="Cerveja dourada sendo servida em um copo">
     </section>
 
     <p id="aviso" class="aviso aviso--flutuante" role="status" hidden></p>
@@ -55,11 +47,12 @@
     </section>
 
     <section id="eventos" class="secao container">
-        <h2>Últimos eventos</h2>
+        <div class="secao__titulo"><h2>Últimos eventos</h2></div>
         <div id="lista-eventos" class="grade grade--eventos"><p class="msg">Carregando...</p></div>
     </section>
 
     <section id="bebidas" class="secao container">
+        <div class="secao__titulo">
         <h2>Nosso portfólio</h2>
         <div class="filtros" role="group" aria-label="Filtrar bebidas">
             <button type="button" class="aba ativa" data-filtro="todas" aria-pressed="true">Todas</button>
@@ -67,23 +60,21 @@
             <button type="button" class="aba" data-filtro="zero" aria-pressed="false">Sem álcool</button>
             <button type="button" class="aba" data-filtro="favoritas" aria-pressed="false" hidden>Minhas favoritas</button>
         </div>
+        </div>
         <div id="lista-bebidas" class="grade"><p class="msg">Carregando...</p></div>
     </section>
 
-    <section id="sobre" class="secao secao--escura">
-        <div id="institucional" class="container grade grade--3"><p class="msg">Carregando...</p></div>
+    <section id="sobre" class="sobre">
+        <img class="sobre__foto" src="https://images.unsplash.com/photo-1584225064536-d0fbc0a10f18?auto=format&fit=crop&q=75&w=1000&h=1200" alt="Copos de degustação de cervejas no balcão" loading="lazy">
+        <div id="institucional" class="sobre__textos"><p class="msg">Carregando...</p></div>
     </section>
 </main>
 
 <footer class="rodape">
-    <div class="container">© 2026 Brassaria Internacional · Beba com moderação. Proibida a venda para menores de 18 anos.</div>
+    <div class="container">© 2026 Brassaria Internacional · Beba com moderação. Proibida a venda para menores de 18 anos. Fotos ilustrativas: Unsplash.</div>
 </footer>
 
 <script src="common.js"></script>
 <script src="script.js"></script>
-<script type="module">
-    // Se não houver internet ou WebGL, a imagem estática permanece no lugar
-    import('./cena3d.js').then((m) => m.animarHero(document.getElementById('palco'))).catch(() => {});
-</script>
 </body>
 </html>
