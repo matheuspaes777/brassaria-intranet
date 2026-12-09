@@ -75,6 +75,52 @@ class ApiTest {
     }
 
     @Test
+    void clienteSeCadastraFavoritaEInscreveMasNaoAdministra() throws Exception {
+        String cadastro = "{\"nome\":\"Ana\",\"login\":\"ana.teste\",\"senha\":\"segredo1\"}";
+        String corpo = mvc.perform(post("/api/auth/cadastro").contentType(MediaType.APPLICATION_JSON).content(cadastro))
+                .andExpect(status().isCreated()).andExpect(jsonPath("$.perfil").value("CLIENTE"))
+                .andReturn().getResponse().getContentAsString();
+        mvc.perform(post("/api/auth/cadastro").contentType(MediaType.APPLICATION_JSON).content(cadastro))
+                .andExpect(status().isConflict());
+        String cliente = "Bearer " + json.readTree(corpo).get("token").asText();
+
+        // cliente não administra
+        mvc.perform(post("/api/bebidas").header("Authorization", cliente)
+                .contentType(MediaType.APPLICATION_JSON).content("{\"nome\":\"X\"}")).andExpect(status().isForbidden());
+        mvc.perform(get("/api/admin/resumo").header("Authorization", cliente)).andExpect(status().isForbidden());
+        mvc.perform(get("/api/minha-conta")).andExpect(status().isUnauthorized());
+
+        // evento próprio do teste, para não alterar os dados de exemplo
+        String admin = "Bearer " + token();
+        String ev = mvc.perform(post("/api/eventos").header("Authorization", admin)
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"titulo\":\"Teste N:N\",\"dataEvento\":\"2020-02-02\"}"))
+                .andReturn().getResponse().getContentAsString();
+        long evento = json.readTree(ev).get("id").asLong();
+
+        for (int i = 0; i < 2; i++) { // repetir não pode duplicar
+            mvc.perform(put("/api/minha-conta/eventos/" + evento).header("Authorization", cliente))
+                    .andExpect(status().isNoContent());
+            mvc.perform(put("/api/minha-conta/favoritas/1").header("Authorization", cliente))
+                    .andExpect(status().isNoContent());
+        }
+        mvc.perform(get("/api/minha-conta").header("Authorization", cliente))
+                .andExpect(jsonPath("$.favoritas", hasSize(1)))
+                .andExpect(jsonPath("$.eventos", hasSize(1)));
+        mvc.perform(get("/api/admin/resumo").header("Authorization", admin))
+                .andExpect(jsonPath("$.inscricoes[?(@.evento=='Teste N:N')].total").value(1));
+
+        // excluir um evento com inscritos não pode violar chave estrangeira
+        mvc.perform(delete("/api/eventos/" + evento).header("Authorization", admin)).andExpect(status().isNoContent());
+        mvc.perform(delete("/api/minha-conta/favoritas/1").header("Authorization", cliente)).andExpect(status().isNoContent());
+        mvc.perform(get("/api/minha-conta").header("Authorization", cliente))
+                .andExpect(jsonPath("$.favoritas", hasSize(0)))
+                .andExpect(jsonPath("$.eventos", hasSize(0)));
+
+        mvc.perform(post("/api/auth/logout").header("Authorization", cliente)).andExpect(status().isNoContent());
+        mvc.perform(get("/api/minha-conta").header("Authorization", cliente)).andExpect(status().isUnauthorized());
+    }
+
+    @Test
     void crudBebidaComUpload() throws Exception {
         String auth = "Bearer " + token();
         String criado = mvc.perform(post("/api/bebidas").header("Authorization", auth)

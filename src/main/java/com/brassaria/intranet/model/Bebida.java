@@ -3,10 +3,13 @@ package com.brassaria.intranet.model;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.util.HashSet;
+import java.util.Set;
+
 @Entity
-@Data
+@Getter
+@Setter
 @NoArgsConstructor
-@AllArgsConstructor
 public class Bebida {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -22,4 +25,11 @@ public class Bebida {
     private String descricao;
 
     private String imagemUrl;
+
+    // N:N: um cliente favorita várias bebidas e uma bebida é favorita de vários clientes
+    @ManyToMany
+    @JoinTable(name = "favorito",
+            joinColumns = @JoinColumn(name = "bebida_id"),
+            inverseJoinColumns = @JoinColumn(name = "usuario_id"))
+    private Set<Usuario> favoritadaPor = new HashSet<>();
 }

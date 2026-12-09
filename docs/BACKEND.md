@@ -1,0 +1,99 @@
+# Back-end explicado
+
+Java 17, Spring Boot 3.3.5, Spring Data JPA (Hibernate), PostgreSQL 16, Maven.
+
+## 1. Arquitetura em camadas
+
+```
+Navegador (fetch) → AuthInterceptor → Controller → Service → Repository → Hibernate → Banco
+                                          ↑            ↓
+                                         DTO  ←──→  Model (Entity)
+```
+
+| Camada | Pacote | Responsabilidade | Não faz |
+|---|---|---|---|
+| Controller | `controller` | Recebe o HTTP, valida a entrada, devolve status e JSON | regra de negócio |
+| Service | `service` | Regras de negócio e transações | saber de HTTP/telas |
+| Repository | `repository` | Acesso ao banco (interfaces do Spring Data) | regra de negócio |
+| Model | `model` | Entidades JPA, ou seja, as tabelas | ser exposta na API |
+| DTO | `dto` | Formato de entrada e saída da API | persistir |
+| Config | `config` | Segurança, uploads, contas iniciais | |
+
+## 2. Banco de dados
+
+```
+usuario (id, nome, login ÚNICO, senha[hash], perfil)
+bebida  (id, nome, tipo, teor_alcoolico, descricao, imagem_url)
+evento  (id, titulo, descricao, data_evento, imagem_url, data_cadastro)
+institucional (id, chave ÚNICA, titulo, texto)
+
+favorito  (bebida_id → bebida, usuario_id → usuario)   N:N
+inscricao (evento_id → evento, usuario_id → usuario)   N:N
+```
+
+- **ORM:** o Hibernate converte `@Entity` em tabela e objeto em linha.
+- `@Id` + `@GeneratedValue(IDENTITY)`: o banco gera o id.
+- `@ManyToMany` + `@JoinTable`: cria a tabela de junção. `Bebida` e `Evento` são os donos do relacionamento, por isso excluir um deles apaga também as linhas de junção.
+- `@Enumerated(STRING)`: grava `ADMIN`/`CLIENTE` como texto.
+- `@PrePersist`: preenche `dataCadastro` antes do INSERT.
+- `ddl-auto=create-drop`: as tabelas são criadas a cada início e o `data.sql` popula os exemplos (ambiente de demonstração).
+
+## 3. Spring: conceitos usados
+
+- **Inversão de controle / injeção de dependência:** o Spring cria os objetos (`@Service`, `@RestController`, `@Component`) e entrega pelo construtor. `@RequiredArgsConstructor` (Lombok) gera esse construtor.
+- **Spring Data JPA:** o nome do método vira SQL. `findTop3ByOrderByDataCadastroDesc` = os 3 últimos cadastrados. `existsByLogin`, `countByPerfil`, `findByParticipantesId` seguem a mesma regra.
+- **`@EntityGraph`:** busca eventos e participantes numa consulta só, evitando o problema N+1.
+- **`@Transactional`:** tudo ou nada. Em `MinhaContaService`, basta alterar a coleção: o Hibernate detecta a mudança e grava no commit (*dirty checking*).
+- **`open-in-view=false`:** o banco só é acessado dentro da camada de serviço/repositório.
+- **Bean Validation:** `@Valid` no controller aplica `@NotBlank`, `@Size`, `@Pattern` dos DTOs.
+
+## 4. Autenticação e autorização
+
+1. `POST /api/auth/login` procura o usuário e compara a senha com `BCrypt.matches`. A senha nunca é guardada em texto: só o hash, com *salt*.
+2. Se confere, gera um token aleatório (UUID) guardado em memória com usuário, perfil e validade de 8 horas.
+3. O navegador envia `Authorization: Bearer <token>`.
+4. O `AuthInterceptor` roda antes do controller:
+   - GET é público;
+   - POST/PUT/DELETE exigem **ADMIN**;
+   - `@AreaLogada` libera para qualquer usuário logado;
+   - `@SomenteAdmin` protege até o GET.
+5. Sem token: **401** (não sei quem é você). Cliente tentando administrar: **403** (sei quem é, mas não pode).
+
+O cadastro público sempre cria `CLIENTE`. Em `/api/minha-conta`, o id vem da sessão e não da URL, então um cliente não altera os dados de outro.
+
+## 5. Exemplo completo: cliente se inscreve em um evento
+
+1. Front: `fetch PUT /api/minha-conta/eventos/4` com o token.
+2. `AuthInterceptor`: valida o token e coloca `usuarioId` na requisição.
+3. `MinhaContaController.inscrever`: repassa ao service.
+4. `MinhaContaService.inscrever` (`@Transactional`): busca o evento (404 se não existir) e adiciona o usuário em `participantes`, sem duplicar.
+5. No commit, o Hibernate faz `INSERT INTO inscricao`.
+6. Resposta **204 No Content**.
+
+## 6. Erros e status HTTP
+
+`TratadorDeErros` (`@RestControllerAdvice`) padroniza `{ "status": 404, "mensagem": "Evento não encontrado" }`.
+
+200 OK · 201 criado · 204 sem conteúdo · 400 validação · 401 sem login · 403 sem permissão · 404 não existe · 409 login em uso · 413 imagem grande.
+
+## 7. Upload de imagem
+
+`MultipartFile`; só JPG, PNG, GIF e WEBP até 5 MB; a extensão vem do tipo permitido (nunca do nome enviado) e o arquivo recebe um nome UUID. Isso evita envio de HTML/script e *path traversal*.
+
+## 8. Testes
+
+`ApiTest` usa `@SpringBootTest` + `MockMvc`, com H2 em memória: login, permissões, 3 últimos eventos, pesquisa, CRUD com upload, cadastro de cliente e relacionamentos. Rodar: `mvnw.cmd test`.
+
+## 9. Perguntas prováveis
+
+**PUT x POST?** POST cria; PUT altera/define um recurso e pode ser repetido sem duplicar (idempotente).
+
+**Por que DTO?** Não expõe a senha nem as coleções da entidade e impede o cliente de alterar campos como `imagemUrl` ou `perfil`.
+
+**Por que `record`?** Classe imutável de dados, sem código repetitivo.
+
+**É REST?** Sim: recursos em URLs, verbos HTTP, status corretos e JSON.
+
+**Por que H2 e PostgreSQL?** PostgreSQL é o banco do projeto. O perfil `h2` permite demonstrar sem instalar servidor; o código é o mesmo, porque quem fala com o banco é o JPA.
+
+**O que melhoraria?** Spring Security com JWT, migrações com Flyway, paginação e sessões fora da memória.

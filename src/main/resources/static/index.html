@@ -5,6 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Brassaria Internacional</title>
     <link rel="stylesheet" href="style.css">
+    <script type="importmap">
+    { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    } }
+    </script>
 </head>
 <body>
 <header class="topo">
@@ -14,24 +20,31 @@
             <a href="#eventos">Eventos</a>
             <a href="#bebidas">Bebidas</a>
             <a href="#sobre">Sobre</a>
-            <a href="admin.html" class="btn btn--ghost">Admin</a>
+            <span id="conta" class="conta"></span>
         </nav>
     </div>
 </header>
 
 <main>
     <section class="hero">
-        <div class="container">
-            <p class="selo">1246 · 2026</p>
-            <h1 id="destaque-titulo">Brassaria Internacional</h1>
-            <p id="destaque-texto">Carregando...</p>
-            <form id="form-busca" class="busca" role="search">
-                <label for="busca" class="sr-only">Pesquisar bebidas e eventos</label>
-                <input id="busca" type="search" placeholder="Buscar bebidas ou eventos..." autocomplete="off">
-                <button type="submit" class="btn">Buscar</button>
-            </form>
+        <div class="container hero__grade">
+            <div>
+                <p class="selo">1246 · 2026</p>
+                <h1 id="destaque-titulo">Brassaria Internacional</h1>
+                <p id="destaque-texto">Carregando...</p>
+                <form id="form-busca" class="busca" role="search">
+                    <label for="busca" class="sr-only">Pesquisar bebidas e eventos</label>
+                    <input id="busca" type="search" placeholder="Buscar bebidas ou eventos..." autocomplete="off">
+                    <button type="submit" class="btn">Buscar</button>
+                </form>
+            </div>
+            <div id="palco" class="palco" role="img" aria-label="Garrafa da Brassaria em 3D; arraste para girar">
+                <img src="img/hero.png" alt="">
+            </div>
         </div>
     </section>
+
+    <p id="aviso" class="aviso aviso--flutuante" role="status" hidden></p>
 
     <section id="resultados" class="secao container" hidden aria-live="polite">
         <div class="secao__titulo">
@@ -43,11 +56,17 @@
 
     <section id="eventos" class="secao container">
         <h2>Últimos eventos</h2>
-        <div id="lista-eventos" class="grade"><p class="msg">Carregando...</p></div>
+        <div id="lista-eventos" class="grade grade--eventos"><p class="msg">Carregando...</p></div>
     </section>
 
     <section id="bebidas" class="secao container">
         <h2>Nosso portfólio</h2>
+        <div class="filtros" role="group" aria-label="Filtrar bebidas">
+            <button type="button" class="aba ativa" data-filtro="todas" aria-pressed="true">Todas</button>
+            <button type="button" class="aba" data-filtro="alcool" aria-pressed="false">Com álcool</button>
+            <button type="button" class="aba" data-filtro="zero" aria-pressed="false">Sem álcool</button>
+            <button type="button" class="aba" data-filtro="favoritas" aria-pressed="false" hidden>Minhas favoritas</button>
+        </div>
         <div id="lista-bebidas" class="grade"><p class="msg">Carregando...</p></div>
     </section>
 
@@ -57,9 +76,14 @@
 </main>
 
 <footer class="rodape">
-    <div class="container">© 2026 Brassaria Internacional · Beba com moderação.</div>
+    <div class="container">© 2026 Brassaria Internacional · Beba com moderação. Proibida a venda para menores de 18 anos.</div>
 </footer>
 
+<script src="common.js"></script>
 <script src="script.js"></script>
+<script type="module">
+    // Se não houver internet ou WebGL, a imagem estática permanece no lugar
+    import('./cena3d.js').then((m) => m.animarHero(document.getElementById('palco'))).catch(() => {});
+</script>
 </body>
 </html>

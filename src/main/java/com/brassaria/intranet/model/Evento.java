@@ -5,11 +5,13 @@ import lombok.*;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
-@Data
+@Getter
+@Setter
 @NoArgsConstructor
-@AllArgsConstructor
 public class Evento {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -28,6 +30,13 @@ public class Evento {
 
     @Column(nullable = false, updatable = false)
     private LocalDateTime dataCadastro;
+
+    // N:N: inscrições dos clientes nos eventos (tabela de junção "inscricao")
+    @ManyToMany
+    @JoinTable(name = "inscricao",
+            joinColumns = @JoinColumn(name = "evento_id"),
+            inverseJoinColumns = @JoinColumn(name = "usuario_id"))
+    private Set<Usuario> participantes = new HashSet<>();
 
     @PrePersist
     void aoCadastrar() {

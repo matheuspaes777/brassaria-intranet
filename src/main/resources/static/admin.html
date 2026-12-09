@@ -12,33 +12,28 @@
         <a href="index.html" class="logo">Brassaria <span>Admin</span></a>
         <nav aria-label="Admin">
             <a href="index.html">Ver site</a>
-            <span id="usuario-logado" hidden></span>
-            <button id="btn-sair" class="btn btn--ghost btn--pequeno" hidden>Sair</button>
+            <span id="usuario-logado"></span>
+            <button id="btn-sair" class="btn btn--ghost btn--pequeno">Sair</button>
         </nav>
     </div>
 </header>
 
 <main class="container secao">
-    <!-- LOGIN -->
-    <section id="tela-login" class="painel painel--login">
-        <h1>Acesso restrito</h1>
-        <form id="form-login" class="form">
-            <label>Login <input name="login" required autocomplete="username"></label>
-            <label>Senha <input name="senha" type="password" required autocomplete="current-password"></label>
-            <p id="erro-login" class="msg msg--erro" role="alert"></p>
-            <button type="submit" class="btn">Entrar</button>
-        </form>
-    </section>
 
     <!-- PAINEL -->
-    <section id="tela-admin" hidden>
+    <section id="tela-admin">
         <div class="abas" role="tablist">
-            <button class="aba ativa" role="tab" data-aba="bebidas" aria-selected="true">Bebidas</button>
+            <button class="aba ativa" role="tab" data-aba="resumo" aria-selected="true">Visão geral</button>
+            <button class="aba" role="tab" data-aba="bebidas" aria-selected="false">Bebidas</button>
             <button class="aba" role="tab" data-aba="eventos" aria-selected="false">Eventos</button>
         </div>
         <p id="aviso" class="aviso" role="status" hidden></p>
 
-        <div id="aba-bebidas" class="admin-grid">
+        <div id="aba-resumo">
+            <div id="resumo"><p class="msg">Carregando...</p></div>
+        </div>
+
+        <div id="aba-bebidas" class="admin-grid" hidden>
             <form id="form-bebidas" class="form painel">
                 <h2 data-titulo>Nova bebida</h2>
                 <input type="hidden" name="itemId">
@@ -81,6 +76,7 @@
     </section>
 </main>
 
+<script src="common.js"></script>
 <script src="admin.js"></script>
 </body>
 </html>

@@ -6,6 +6,7 @@ import com.brassaria.intranet.repository.EventoRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -40,12 +41,14 @@ public class EventoService {
         return EventoDTO.from(repo.save(e));
     }
 
+    @Transactional
     public EventoDTO atualizar(Long id, EventoDTO dto) {
         Evento e = obter(id);
         dto.aplicar(e);
         return EventoDTO.from(repo.save(e));
     }
 
+    @Transactional
     public void deletar(Long id) {
         Evento e = obter(id);
         repo.delete(e);

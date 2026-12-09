@@ -4,18 +4,32 @@ import jakarta.persistence.*;
 import lombok.*;
 
 @Entity
-@Data
+@Getter
+@Setter
 @NoArgsConstructor
-@AllArgsConstructor
 public class Usuario {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false, unique = true)
+    @Column(nullable = false, length = 100)
+    private String nome;
+
+    @Column(nullable = false, unique = true, length = 50)
     private String login;
 
-    // shortcut: senha em texto puro (projeto acadêmico); em produção use BCrypt
+    // guarda apenas o hash BCrypt, nunca a senha digitada
     @Column(nullable = false)
     private String senha;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20)
+    private Perfil perfil;
+
+    public Usuario(String nome, String login, String senhaHash, Perfil perfil) {
+        this.nome = nome;
+        this.login = login;
+        this.senha = senhaHash;
+        this.perfil = perfil;
+    }
 }

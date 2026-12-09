@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrar · Brassaria Internacional</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="entrada">
+    <aside class="entrada__arte">
+        <a href="index.html" class="logo">Brassaria <span>Internacional</span></a>
+        <img src="img/hero.png" alt="Garrafa comemorativa dos 780 anos">
+        <p>780 anos brindando com consciência.</p>
+    </aside>
+
+    <section class="entrada__form">
+        <h1>Sua conta</h1>
+        <div class="abas" role="group" aria-label="Escolha uma opção">
+            <button type="button" class="aba ativa" data-aba="entrar" aria-pressed="true">Entrar</button>
+            <button type="button" class="aba" data-aba="cadastro" aria-pressed="false">Criar conta de cliente</button>
+        </div>
+
+        <form id="form-entrar" class="form">
+            <label>Login <input name="login" required autocomplete="username"></label>
+            <label>Senha <input name="senha" type="password" required autocomplete="current-password"></label>
+            <p class="msg msg--erro" role="alert"></p>
+            <button type="submit" class="btn">Entrar</button>
+            <p class="msg">Clientes e administradores entram por aqui.</p>
+        </form>
+
+        <form id="form-cadastro" class="form" hidden>
+            <label>Seu nome <input name="nome" required maxlength="100" autocomplete="name"></label>
+            <label>Login <input name="login" required minlength="3" maxlength="50" pattern="[a-zA-Z0-9._\-]+" autocomplete="username"></label>
+            <label>Senha (mínimo 6 caracteres) <input name="senha" type="password" required minlength="6" maxlength="72" autocomplete="new-password"></label>
+            <p class="msg msg--erro" role="alert"></p>
+            <button type="submit" class="btn">Criar conta</button>
+        </form>
+
+        <a href="index.html">← Voltar ao site</a>
+    </section>
+</main>
+
+<script src="common.js"></script>
+<script>
+    document.querySelectorAll('.aba').forEach((aba) => aba.addEventListener('click', () => {
+        document.querySelectorAll('.aba').forEach((a) => {
+            a.classList.toggle('ativa', a === aba);
+            a.setAttribute('aria-pressed', a === aba);
+            document.getElementById(`form-${a.dataset.aba}`).hidden = a !== aba;
+        });
+    }));
+
+    [['entrar', '/auth/login'], ['cadastro', '/auth/cadastro']].forEach(([nome, rota]) => {
+        const form = document.getElementById(`form-${nome}`);
+        form.addEventListener('submit', async (ev) => {
+            ev.preventDefault();
+            const erro = form.querySelector('.msg--erro');
+            const botao = form.querySelector('[type=submit]');
+            erro.textContent = '';
+            botao.disabled = true;
+            try {
+                sessao.limpar();
+                const dados = await api(rota, { method: 'POST', body: Object.fromEntries(new FormData(form)) });
+                sessao.salvar(dados);
+                location.href = dados.perfil === 'ADMIN' ? 'admin.html' : 'index.html';
+            } catch (err) {
+                erro.textContent = err.message;
+                botao.disabled = false;
+            }
+        });
+    });
+</script>
+</body>
+</html>

@@ -6,6 +6,7 @@ import com.brassaria.intranet.repository.BebidaRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -36,12 +37,14 @@ public class BebidaService {
         return BebidaDTO.from(repo.save(b));
     }
 
+    @Transactional
     public BebidaDTO atualizar(Long id, BebidaDTO dto) {
         Bebida b = obter(id);
         dto.aplicar(b);
         return BebidaDTO.from(repo.save(b));
     }
 
+    @Transactional
     public void deletar(Long id) {
         Bebida b = obter(id);
         repo.delete(b);

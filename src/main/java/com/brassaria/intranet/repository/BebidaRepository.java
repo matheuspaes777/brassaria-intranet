@@ -7,4 +7,5 @@ import java.util.List;
 
 public interface BebidaRepository extends JpaRepository<Bebida, Long> {
     List<Bebida> findByNomeContainingIgnoreCase(String nome);
+    List<Bebida> findByFavoritadaPorId(Long usuarioId);
 }

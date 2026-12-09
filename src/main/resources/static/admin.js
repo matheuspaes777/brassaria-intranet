@@ -1,7 +1,5 @@
-const API = '/api';
-const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) =>
-    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const formatarData = (iso) => iso ? iso.split('-').reverse().join('/') : '';
+// Painel administrativo (depende de common.js). O servidor também valida o perfil em cada chamada.
+if (sessao.obter()?.perfil !== 'ADMIN') location.replace('login.html');
 
 // Config por entidade: campos do JSON e como exibir na tabela
 const ENTIDADES = {
@@ -22,67 +20,41 @@ const ENTIDADES = {
 };
 
 // ---------- Sessão ----------
-let token = sessionStorage.getItem('token');
-
-function mostrarTela() {
-    const logado = !!token;
-    document.getElementById('tela-login').hidden = logado;
-    document.getElementById('tela-admin').hidden = !logado;
-    document.getElementById('btn-sair').hidden = !logado;
-    const usuario = document.getElementById('usuario-logado');
-    usuario.hidden = !logado;
-    usuario.textContent = logado ? `Olá, ${sessionStorage.getItem('login')}` : '';
-    if (logado) Object.keys(ENTIDADES).forEach(listar);
-}
-
-function sair() {
-    token = null;
-    sessionStorage.clear();
-    mostrarTela();
-}
-
-document.getElementById('form-login').addEventListener('submit', async (ev) => {
-    ev.preventDefault();
-    const erro = document.getElementById('erro-login');
-    erro.textContent = '';
-    const dados = Object.fromEntries(new FormData(ev.target));
-    try {
-        const res = await fetch(`${API}/auth/login`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(dados),
-        });
-        if (!res.ok) throw new Error(res.status === 401 ? 'Login ou senha inválidos' : `Erro ${res.status}`);
-        const { token: t, login } = await res.json();
-        token = t;
-        sessionStorage.setItem('token', t);
-        sessionStorage.setItem('login', login);
-        ev.target.reset();
-        mostrarTela();
-    } catch (err) {
-        erro.textContent = err.message;
-    }
-});
+document.getElementById('usuario-logado').textContent = `Olá, ${sessao.obter()?.nome ?? ''}`;
 document.getElementById('btn-sair').addEventListener('click', sair);
 
-// ---------- API autenticada ----------
-async function api(path, opts = {}) {
-    const res = await fetch(API + path, {
-        ...opts,
-        headers: { ...(opts.headers || {}), Authorization: `Bearer ${token}` },
-    });
-    if (res.status === 401) {
-        sair();
-        throw new Error('Sessão expirada, faça login novamente');
+// sessão expirada ou sem permissão volta para o login
+async function apiAdmin(path, opts) {
+    try {
+        return await api(path, opts);
+    } catch (err) {
+        if (err.status === 401 || err.status === 403) location.replace('login.html');
+        throw err;
     }
-    if (!res.ok) {
-        let msg = `Erro ${res.status}`;
-        try { msg = (await res.json()).message || msg; } catch { /* corpo sem JSON */ }
-        throw new Error(msg);
-    }
-    return res.status === 204 ? null : res.json();
 }
 
+// ---------- Visão geral ----------
+async function carregarResumo() {
+    const el = document.getElementById('resumo');
+    try {
+        const r = await apiAdmin('/admin/resumo');
+        el.innerHTML = `
+            <div class="numeros">
+                <div class="painel"><strong>${r.clientes}</strong> clientes</div>
+                <div class="painel"><strong>${r.bebidas}</strong> bebidas</div>
+                <div class="painel"><strong>${r.eventos}</strong> eventos</div>
+            </div>
+            <div class="painel">
+                <h2>Inscrições por evento</h2>
+                <table class="tabela">
+                    <thead><tr><th>Evento</th><th>Inscritos</th></tr></thead>
+                    <tbody>${r.inscricoes.map((i) => `<tr><td>${esc(i.evento)}</td><td>${i.total}</td></tr>`).join('')}</tbody>
+                </table>
+            </div>`;
+    } catch (err) {
+        el.innerHTML = `<p class="msg msg--erro">${esc(err.message)}</p>`;
+    }
+}
 function avisar(texto, erro = false) {
     const el = document.getElementById('aviso');
     el.textContent = texto;
@@ -99,7 +71,7 @@ async function listar(tipo) {
     const cfg = ENTIDADES[tipo];
     const el = document.getElementById(`lista-${tipo}`);
     try {
-        cache[tipo] = await api(`/${tipo}`);
+        cache[tipo] = await apiAdmin(`/${tipo}`);
         el.innerHTML = cache[tipo].length ? `
             <table class="tabela">
                 <thead><tr><th>Imagem</th><th>Nome</th><th>Detalhes</th><th>Ações</th></tr></thead>
@@ -156,10 +128,9 @@ async function salvar(tipo, form) {
     const botao = form.querySelector('[type=submit]');
     botao.disabled = true;
     try {
-        const salvo = await api(id ? `/${tipo}/${id}` : `/${tipo}`, {
+        const salvo = await apiAdmin(id ? `/${tipo}/${id}` : `/${tipo}`, {
             method: id ? 'PUT' : 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(dados),
+            body: dados,
         });
 
         const arquivo = form.imagem.files[0];
@@ -167,7 +138,7 @@ async function salvar(tipo, form) {
             const fd = new FormData();
             fd.append('imagem', arquivo);
             try {
-                await api(`/${tipo}/${salvo.id}/imagem`, { method: 'POST', body: fd });
+                await apiAdmin(`/${tipo}/${salvo.id}/imagem`, { method: 'POST', body: fd });
             } catch (err) {
                 // dados já foram salvos; só a imagem falhou
                 avisar(`Dados salvos, mas a imagem falhou: ${err.message}`, true);
@@ -189,8 +160,9 @@ async function excluir(tipo, id) {
     const item = cache[tipo].find((i) => i.id === id);
     if (!item || !confirm(`Excluir "${ENTIDADES[tipo].nome(item)}"?`)) return;
     try {
-        await api(`/${tipo}/${id}`, { method: 'DELETE' });
+        await apiAdmin(`/${tipo}/${id}`, { method: 'DELETE' });
         avisar('Excluído com sucesso.');
+        carregarResumo();
         if (document.getElementById(`form-${tipo}`).itemId.value === String(id)) limparForm(tipo);
         listar(tipo);
     } catch (err) {
@@ -221,4 +193,5 @@ document.querySelectorAll('.aba').forEach((aba) => aba.addEventListener('click',
     });
 }));
 
-mostrarTela();
+Object.keys(ENTIDADES).forEach(listar);
+carregarResumo();
