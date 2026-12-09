@@ -56,7 +56,7 @@ dto/         Records de entrada/saída (validação com Bean Validation)
 service/     Regras de negócio + FileStorageService (upload em /uploads)
 controller/  Endpoints REST
 config/      Segurança (interceptor, perfis, BCrypt), uploads e contas iniciais
-static/      index.html, login.html, admin.html, JS e CSS (fotos do Unsplash, licença livre)
+static/      index.html, login.html, admin.html, JS, CSS e img/ (fotos do Unsplash editadas com a marca)
 ```
 
 ## API
