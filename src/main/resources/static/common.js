@@ -25,14 +25,14 @@ const carrinho = {
 
 // Usada na tela do cliente e no painel (o painel mostra também quem comprou)
 function tabelaPedidos(pedidos, comCliente = false) {
-    return `<div class="rolagem"><table class="tabela">
+    return `<div class="rolagem"><table class="tabela empilhada">
         <thead><tr><th>Pedido</th><th>Data</th>${comCliente ? '<th>Cliente</th>' : ''}<th>Itens</th><th>Total</th></tr></thead>
         <tbody>${pedidos.map((p) => `<tr>
-            <td>nº ${p.id}</td>
-            <td>${formatarData(p.criadoEm.slice(0, 10))}</td>
-            ${comCliente ? `<td>${esc(p.cliente)}</td>` : ''}
-            <td>${p.itens.map((i) => `${i.quantidade}× ${esc(i.bebida)}`).join(', ')}</td>
-            <td>${formatarPreco(p.total)}</td>
+            <td data-th="Pedido">nº ${p.id}</td>
+            <td data-th="Data">${formatarData(p.criadoEm.slice(0, 10))}</td>
+            ${comCliente ? `<td data-th="Cliente">${esc(p.cliente)}</td>` : ''}
+            <td data-th="Itens">${p.itens.map((i) => `${i.quantidade}× ${esc(i.bebida)}`).join(', ')}</td>
+            <td data-th="Total">${formatarPreco(p.total)}</td>
         </tr>`).join('')}</tbody>
     </table></div>`;
 }

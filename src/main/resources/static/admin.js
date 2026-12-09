@@ -84,13 +84,13 @@ async function listar(tipo) {
     try {
         cache[tipo] = await apiAdmin(`/${tipo}`);
         el.innerHTML = cache[tipo].length ? `
-            <table class="tabela">
+            <table class="tabela empilhada">
                 <thead><tr><th>Imagem</th><th>Nome</th><th>Detalhes</th><th>Ações</th></tr></thead>
                 <tbody>${cache[tipo].map((item) => `
                     <tr>
-                        <td>${item.imagemUrl ? `<img src="${esc(item.imagemUrl)}" alt="" class="miniatura">` : '—'}</td>
-                        <td>${esc(cfg.nome(item))}</td>
-                        <td>${esc(cfg.detalhe(item))}</td>
+                        <td data-th="Imagem">${item.imagemUrl ? `<img src="${esc(item.imagemUrl)}" alt="" class="miniatura">` : '—'}</td>
+                        <td data-th="Nome">${esc(cfg.nome(item))}</td>
+                        <td data-th="Detalhes">${esc(cfg.detalhe(item))}</td>
                         <td class="tabela__acoes">
                             <button class="btn btn--pequeno" data-editar="${item.id}">Editar</button>
                             <button class="btn btn--pequeno btn--perigo" data-excluir="${item.id}">Excluir</button>

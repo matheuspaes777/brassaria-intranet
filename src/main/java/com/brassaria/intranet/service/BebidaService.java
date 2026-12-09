@@ -22,7 +22,7 @@ public class BebidaService {
     private final PedidoRepository pedidos;
 
     public List<BebidaDTO> listar() {
-        return repo.findAll().stream().map(BebidaDTO::from).toList();
+        return repo.findAllByOrderByNomeAsc().stream().map(BebidaDTO::from).toList();
     }
 
     public List<BebidaDTO> pesquisar(String nome) {

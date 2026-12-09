@@ -22,13 +22,13 @@ function desenhar() {
         return;
     }
     const total = itens.reduce((soma, i) => soma + i.bebida.preco * i.quantidade, 0);
-    $('carrinho').innerHTML = `<div class="rolagem"><table class="tabela">
+    $('carrinho').innerHTML = `<div class="rolagem"><table class="tabela empilhada">
         <thead><tr><th>Bebida</th><th>Preço</th><th>Quantidade</th><th>Subtotal</th><th><span class="sr-only">Ações</span></th></tr></thead>
         <tbody>${itens.map(({ bebida: b, quantidade }) => `<tr>
-            <td>${esc(b.nome)}</td>
-            <td>${formatarPreco(b.preco)}</td>
-            <td><input type="number" class="qtd" min="1" max="99" value="${quantidade}" data-id="${b.id}" aria-label="Quantidade de ${esc(b.nome)}"></td>
-            <td>${formatarPreco(b.preco * quantidade)}</td>
+            <td data-th="Bebida">${esc(b.nome)}</td>
+            <td data-th="Preço">${formatarPreco(b.preco)}</td>
+            <td data-th="Quantidade"><input type="number" class="qtd" min="1" max="99" value="${quantidade}" data-id="${b.id}" aria-label="Quantidade de ${esc(b.nome)}"></td>
+            <td data-th="Subtotal">${formatarPreco(b.preco * quantidade)}</td>
             <td><button type="button" class="btn btn--ghost btn--pequeno" data-remover="${b.id}">Remover</button></td>
         </tr>`).join('')}</tbody>
     </table></div>

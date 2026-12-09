@@ -58,9 +58,8 @@ h1, h2, h3 { font-family: var(--titulo); font-weight: 400; line-height: 1.12; }
 /* Hero: texto sobre verde, foto sangrando à direita */
 .hero { display: grid; grid-template-columns: 1fr 1fr; min-height: min(640px, calc(100vh - 72px)); background: var(--verde); color: var(--branco); }
 .hero__texto { align-self: center; padding: 64px 56px 64px max(24px, (100vw - 1200px) / 2); }
-.hero__linha { color: var(--ambar); font-weight: 600; margin-bottom: 16px; }
 .hero h1 { font-size: clamp(2.6rem, 5.6vw, 5rem); margin-bottom: 24px; }
-.hero__texto > p:not(.hero__linha) { max-width: 46ch; font-size: 1.1rem; color: #d5ded7; margin-bottom: 32px; }
+.hero__texto > p { max-width: 46ch; font-size: 1.1rem; color: #d5ded7; margin-bottom: 32px; }
 .hero__foto { width: 100%; height: 100%; object-fit: cover; min-height: 320px; }
 .busca { display: flex; max-width: 520px; }
 .busca input { flex: 1; min-width: 0; font: inherit; padding: 12px 16px; border: 0; border-radius: var(--raio) 0 0 var(--raio); }
@@ -179,6 +178,17 @@ h1, h2, h3 { font-family: var(--titulo); font-weight: 400; line-height: 1.12; }
     .secao, .sobre { scroll-margin-top: 0; }
 }
 @media (max-width: 560px) {
+    .topo__inner { min-height: 0; gap: 0; }
+    .logo { font-size: 1.25rem; }
+    .topo nav { gap: 0 18px; font-size: .92rem; }
+    .topo nav > a { padding-block: 9px; }
+    .conta { gap: 12px; }
+    .empilhada thead { display: none; }
+    .empilhada, .empilhada tbody, .empilhada tr, .empilhada td { display: block; width: 100%; }
+    .empilhada tr { padding-block: 12px; border-bottom: 1px solid var(--linha); }
+    .empilhada td { display: flex; justify-content: space-between; align-items: center; gap: 16px; border: 0; padding: 5px 0; text-align: right; }
+    .empilhada td[data-th]::before { content: attr(data-th); color: var(--suave); text-align: left; }
+    .empilhada td:not([data-th]) { justify-content: flex-end; }
     .busca { flex-direction: column; gap: 8px; }
     .busca input { border-radius: var(--raio); }
     .grade--eventos > .card:not(:first-child) { flex-direction: column; gap: 0; }

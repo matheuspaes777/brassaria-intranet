@@ -49,6 +49,11 @@ class ApiTest {
     }
 
     @Test
+    void bebidasVemOrdenadasPorNome() throws Exception {
+        mvc.perform(get("/api/bebidas")).andExpect(jsonPath("$[0].nome").value("Cidra de Maçã"));
+    }
+
+    @Test
     void institucionalRetornaMissaoVisaoValores() throws Exception {
         mvc.perform(get("/api/institucional"))
                 .andExpect(jsonPath("$[*].chave", contains("destaque", "missao", "visao", "valores")));
