@@ -22,7 +22,7 @@ class ApiTest {
 
     private String token() throws Exception {
         String body = mvc.perform(post("/api/auth/login").contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"login\":\"admin\",\"senha\":\"admin123\"}"))
+                        .content("{\"login\":\"admin\",\"senha\":\"senha-so-de-teste\"}"))
                 .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
         return json.readTree(body).get("token").asText();
     }

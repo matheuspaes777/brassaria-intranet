@@ -16,8 +16,10 @@ Projeto acadêmico: Spring Boot 3.3.5 (Java 17) + JPA/Hibernate + PostgreSQL 16 
 ## Contas de demonstração
 | Perfil | Login | Senha |
 |---|---|---|
-| Administrador | `admin` | `admin123` |
+| Administrador | `admin` | definida por você (veja abaixo) |
 | Cliente | `cliente` | `cliente123` |
+
+A senha do admin não fica no repositório. Crie um arquivo `segredo.properties` na raiz com `app.admin-senha=sua-senha` (ou use a variável `APP_ADMIN_SENHA`). Sem isso, uma senha é gerada e aparece no console ao iniciar.
 
 ## Jeito rápido (sem Docker, para apresentar)
 Com o JDK 17+ instalado, dê dois cliques em `INICIAR.bat` (usa o banco H2 em memória).

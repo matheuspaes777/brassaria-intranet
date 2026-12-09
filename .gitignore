@@ -1,3 +1,4 @@
+segredo.properties
 target/
 uploads/*
 !uploads/.gitkeep

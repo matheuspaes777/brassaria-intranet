@@ -11,6 +11,8 @@ services:
     runtime: docker
     plan: free
     envVars:
+      - key: APP_ADMIN_SENHA
+        sync: false
       - key: DB_HOST
         fromDatabase: { name: brassaria-db, property: host }
       - key: DB_PORT
