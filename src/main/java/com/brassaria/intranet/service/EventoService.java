@@ -23,7 +23,7 @@ public class EventoService {
     }
 
     public List<EventoDTO> ultimos() {
-        return repo.findTop3ByOrderByDataEventoDesc().stream().map(EventoDTO::from).toList();
+        return repo.findTop3ByOrderByDataCadastroDesc().stream().map(EventoDTO::from).toList();
     }
 
     public List<EventoDTO> pesquisar(String titulo) {

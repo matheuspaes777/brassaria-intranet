@@ -1,0 +1,23 @@
+# Deploy no Render (plano gratuito): New > Blueprint > escolher este repositório
+databases:
+  - name: brassaria-db
+    plan: free
+    databaseName: brassaria
+    postgresMajorVersion: "16"
+
+services:
+  - type: web
+    name: brassaria-intranet
+    runtime: docker
+    plan: free
+    envVars:
+      - key: DB_HOST
+        fromDatabase: { name: brassaria-db, property: host }
+      - key: DB_PORT
+        fromDatabase: { name: brassaria-db, property: port }
+      - key: DB_NAME
+        fromDatabase: { name: brassaria-db, property: database }
+      - key: DB_USER
+        fromDatabase: { name: brassaria-db, property: user }
+      - key: DB_PASSWORD
+        fromDatabase: { name: brassaria-db, property: password }

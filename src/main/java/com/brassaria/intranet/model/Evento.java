@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Entity
 @Data
@@ -24,4 +25,12 @@ public class Evento {
     private LocalDate dataEvento;
 
     private String imagemUrl;
+
+    @Column(nullable = false, updatable = false)
+    private LocalDateTime dataCadastro;
+
+    @PrePersist
+    void aoCadastrar() {
+        dataCadastro = LocalDateTime.now();
+    }
 }

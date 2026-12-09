@@ -49,9 +49,28 @@ class ApiTest {
     }
 
     @Test
+    void institucionalRetornaMissaoVisaoValores() throws Exception {
+        mvc.perform(get("/api/institucional"))
+                .andExpect(jsonPath("$[*].chave", contains("destaque", "missao", "visao", "valores")));
+    }
+
+    @Test
+    void eventoRecemCadastradoEntraNosUltimosMesmoComDataAntiga() throws Exception {
+        String auth = "Bearer " + token();
+        String criado = mvc.perform(post("/api/eventos").header("Authorization", auth)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"titulo\":\"Novo\",\"dataEvento\":\"2020-01-01\"}"))
+                .andExpect(status().isCreated()).andReturn().getResponse().getContentAsString();
+        mvc.perform(get("/api/eventos/ultimos")).andExpect(jsonPath("$[0].titulo").value("Novo"));
+        // apaga para não afetar os outros testes (o banco é compartilhado)
+        mvc.perform(delete("/api/eventos/" + json.readTree(criado).get("id").asLong()).header("Authorization", auth))
+                .andExpect(status().isNoContent());
+    }
+
+    @Test
     void pesquisaFiltraPorNomeETitulo() throws Exception {
         mvc.perform(get("/api/pesquisa").param("q", "ipa"))
-                .andExpect(jsonPath("$.bebidas[*].nome", contains("Brassaria IPA")))
+                .andExpect(jsonPath("$.bebidas[*].nome", contains("IPA Tropical")))
                 .andExpect(jsonPath("$.eventos", hasSize(0)));
     }
 

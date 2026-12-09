@@ -31,7 +31,8 @@ function cardEvento(e) {
 }
 
 function cardBebida(b) {
-    const teor = b.teorAlcoolico != null ? ` · ${b.teorAlcoolico}% ABV` : '';
+    const teor = b.teorAlcoolico === 0 ? ' <span class="etiqueta">Sem álcool</span>'
+        : b.teorAlcoolico != null ? ` · ${b.teorAlcoolico}% álcool` : '';
     return `<article class="card">
         ${imagem(b.imagemUrl, b.nome, '🍺')}
         <div class="card__corpo">
@@ -94,3 +95,26 @@ document.getElementById('limpar-busca').addEventListener('click', limparBusca);
 // Home
 carregar(document.getElementById('lista-eventos'), `${API}/eventos/ultimos`, cardEvento, 'Nenhum evento cadastrado.');
 carregar(document.getElementById('lista-bebidas'), `${API}/bebidas`, cardBebida, 'Nenhuma bebida cadastrada.');
+
+// Missão, Visão e Valores: textos vêm do back-end
+function cardInstitucional(i) {
+    const corpo = i.chave === 'valores'
+        ? `<ul>${i.texto.split('|').map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`
+        : `<p>${esc(i.texto)}</p>`;
+    return `<article class="pilar"><h3>${esc(i.titulo)}</h3>${corpo}</article>`;
+}
+(async function carregarInstitucional() {
+    const grade = document.getElementById('institucional');
+    try {
+        const itens = await getJSON(`${API}/institucional`);
+        const destaque = itens.find((i) => i.chave === 'destaque');
+        if (destaque) {
+            document.getElementById('destaque-titulo').textContent = destaque.titulo;
+            document.getElementById('destaque-texto').textContent = destaque.texto;
+        }
+        renderLista(grade, itens.filter((i) => i.chave !== 'destaque'), cardInstitucional, 'Conteúdo indisponível.');
+    } catch (err) {
+        document.getElementById('destaque-texto').textContent = '';
+        grade.innerHTML = `<p class="msg msg--erro">Não foi possível carregar (${esc(err.message)}).</p>`;
+    }
+})();

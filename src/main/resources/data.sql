@@ -1,13 +1,21 @@
 INSERT INTO usuario (login, senha) VALUES ('admin', 'admin123');
 
 INSERT INTO bebida (nome, tipo, teor_alcoolico, descricao, imagem_url) VALUES
-('Brassaria Pilsen', 'Pilsen', 4.8, 'Leve, dourada e refrescante.', NULL),
-('Brassaria IPA', 'IPA', 6.5, 'Amargor marcante e aroma cítrico de lúpulo.', NULL),
-('Brassaria Stout', 'Stout', 5.9, 'Escura, notas de café e chocolate.', NULL),
-('Brassaria Weiss', 'Weissbier', 5.2, 'Trigo, notas de banana e cravo.', NULL);
+('Pilsen Clássica', 'Cerveja Pilsen', 4.8, 'Leve, dourada e refrescante. A receita da casa, para apreciar com moderação.', NULL),
+('Weiss de Trigo', 'Cerveja Weiss', 5.2, 'Trigo, notas de banana e cravo, com corpo macio.', NULL),
+('IPA Tropical', 'Cerveja IPA', 6.5, 'Amargor marcante e aroma de frutas tropicais.', NULL),
+('Kombucha Original', 'Kombucha', 0.0, 'Chá fermentado, naturalmente gaseificado e sem álcool.', NULL),
+('Água Tônica Botânica', 'Água tônica', 0.0, 'Infusão de botânicos com baixo açúcar, sem álcool.', NULL),
+('Cidra de Maçã', 'Cidra', 4.5, 'Maçãs selecionadas, leve e frutada.', NULL);
 
-INSERT INTO evento (titulo, descricao, data_evento, imagem_url) VALUES
-('Festival de Inverno', 'Degustação de rótulos sazonais.', '2026-07-15', NULL),
-('Oktoberfest Brassaria', 'Música, chope e comida típica.', '2026-10-10', NULL),
-('Visita Guiada à Fábrica', 'Conheça o processo de produção.', '2026-11-20', NULL),
-('Lançamento Edição Natal', 'Apresentação da cerveja especial de fim de ano.', '2026-12-18', NULL);
+INSERT INTO institucional (chave, titulo, texto) VALUES
+('destaque', '780 anos de história', 'Há 780 anos a Brassaria Internacional reúne pessoas em torno de boas bebidas. Em 2026 celebramos com um brinde à saúde: com ou sem álcool, aproveite com consciência.'),
+('missao', 'Missão', 'Produzir bebidas de excelência que unam a tradição ao sabor brasileiro, incentivando o consumo consciente e o cuidado com a saúde de cada cliente, com ou sem álcool.'),
+('visao', 'Visão', 'Ser referência internacional até 2030, reconhecida pela qualidade, pela inovação e pelo compromisso com o bem-estar de quem consome nossos produtos.'),
+('valores', 'Valores', 'Qualidade em cada gota|Consumo consciente e responsável|Saúde e bem-estar dos clientes|Respeito às pessoas e ao meio ambiente|Inovação com tradição');
+
+INSERT INTO evento (titulo, descricao, data_evento, imagem_url, data_cadastro) VALUES
+('Festival de Inverno', 'Degustação de rótulos sazonais.', '2026-07-15', NULL, '2026-05-01 10:00:00'),
+('Oktoberfest Brassaria', 'Música, chope, opções sem álcool e comida típica.', '2026-10-10', NULL, '2026-08-01 10:00:00'),
+('Corrida Brinde à Saúde', 'Corrida de 5 km com hidratação e kombucha na chegada.', '2026-11-20', NULL, '2026-10-01 10:00:00'),
+('Festa dos 780 Anos', 'Celebração de fim de ano com edição especial e opções zero álcool.', '2026-12-18', NULL, '2026-11-01 10:00:00');
