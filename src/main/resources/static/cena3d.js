@@ -3,13 +3,13 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 export const PRODUTOS = {
-    hero: { nome: '780 ANOS', sub: 'EDIÇÃO COMEMORATIVA', vidro: 0x4a2608, rotulo: '#f2b705', tinta: '#1f1a14' },
-    pilsen: { nome: 'PILSEN', sub: 'CLÁSSICA', vidro: 0x7a3f0a, rotulo: '#f5e6bd', tinta: '#5a3a05' },
-    weiss: { nome: 'WEISS', sub: 'DE TRIGO', vidro: 0xb9740f, rotulo: '#ffffff', tinta: '#1d4e89' },
-    ipa: { nome: 'IPA', sub: 'TROPICAL', vidro: 0x1f4d2b, rotulo: '#ff7a3d', tinta: '#2a1206' },
-    kombucha: { nome: 'KOMBUCHA', sub: 'ZERO ÁLCOOL', vidro: 0xc4573a, rotulo: '#fdf3ee', tinta: '#8a2f1c', claro: true },
-    tonica: { nome: 'TÔNICA', sub: 'BOTÂNICA · ZERO', vidro: 0x9fd6e0, rotulo: '#0f4c5c', tinta: '#ffffff', claro: true },
-    cidra: { nome: 'CIDRA', sub: 'DE MAÇÃ', vidro: 0x7ba428, rotulo: '#8f1d1d', tinta: '#fff5d6' },
+    hero: { vidro: 0x4a2608, rotulo: '#f2b705', tinta: '#1f1a14' },
+    pilsen: { vidro: 0x7a3f0a, rotulo: '#f5e6bd', tinta: '#5a3a05' },
+    weiss: { vidro: 0xb9740f, rotulo: '#ffffff', tinta: '#1d4e89' },
+    ipa: { vidro: 0x1f4d2b, rotulo: '#ff7a3d', tinta: '#2a1206' },
+    kombucha: { vidro: 0xc4573a, rotulo: '#fdf3ee', tinta: '#8a2f1c', claro: true },
+    tonica: { vidro: 0x9fd6e0, rotulo: '#0f4c5c', tinta: '#ffffff', claro: true },
+    cidra: { vidro: 0x7ba428, rotulo: '#8f1d1d', tinta: '#fff5d6' },
 };
 
 function texturaRotulo(p) {
@@ -21,16 +21,14 @@ function texturaRotulo(p) {
     g.lineWidth = 8;
     g.strokeRect(724, 24, 600, 512);
     g.textAlign = 'center';
-    g.font = '700 46px Georgia, serif';
-    g.fillText('BRASSARIA', 1024, 110);
-    g.font = '600 30px Georgia, serif';
-    g.fillText('INTERNACIONAL · 1246', 1024, 160);
-    g.font = '900 112px "Segoe UI", Arial, sans-serif';
-    g.fillText(p.nome, 1024, 320, 540);
-    g.font = '700 42px "Segoe UI", Arial, sans-serif';
-    g.fillText(p.sub, 1024, 400, 540);
+    g.font = '600 34px Georgia, serif';
+    g.fillText('DESDE 1246', 1024, 120);
+    g.font = '900 104px Georgia, serif';
+    g.fillText('BRASSARIA', 1024, 290, 560);
+    g.font = '700 44px "Segoe UI", Arial, sans-serif';
+    g.fillText('INTERNACIONAL', 1024, 375, 540);
     g.font = '600 28px Georgia, serif';
-    g.fillText('APRECIE COM CONSCIÊNCIA', 1024, 490);
+    g.fillText('APRECIE COM CONSCIÊNCIA', 1024, 488);
     const t = new THREE.CanvasTexture(c);
     t.colorSpace = THREE.SRGBColorSpace;
     t.anisotropy = 8;

@@ -84,6 +84,85 @@ O cadastro público sempre cria `CLIENTE`. Em `/api/minha-conta`, o id vem da se
 
 `ApiTest` usa `@SpringBootTest` + `MockMvc`, com H2 em memória: login, permissões, 3 últimos eventos, pesquisa, CRUD com upload, cadastro de cliente e relacionamentos. Rodar: `mvnw.cmd test`.
 
+## Cada arquivo, um por um
+
+Todos em `src/main/java/com/brassaria/intranet/`.
+
+### Início
+| Arquivo | O que faz |
+|---|---|
+| `IntranetApplication` | Método `main`. `@SpringBootApplication` liga a configuração automática e procura os componentes do pacote. |
+
+### model (as tabelas)
+| Arquivo | O que faz |
+|---|---|
+| `Usuario` | Conta: nome, login único, hash da senha e perfil. |
+| `Perfil` | Enum com os dois papéis: `ADMIN` e `CLIENTE`. |
+| `Bebida` | Item do portfólio; guarda quem favoritou (N:N, tabela `favorito`). |
+| `Evento` | Evento da empresa; guarda os inscritos (N:N, tabela `inscricao`) e a data de cadastro. |
+| `Institucional` | Textos de destaque, Missão, Visão e Valores. |
+
+### repository (acesso ao banco)
+Interfaces que estendem `JpaRepository`: já vêm com `save`, `findById`, `findAll` e `delete`. O Spring cria a implementação.
+
+| Arquivo | Consultas próprias |
+|---|---|
+| `UsuarioRepository` | buscar por login, saber se o login existe, contar por perfil |
+| `BebidaRepository` | buscar por parte do nome, favoritas de um usuário |
+| `EventoRepository` | 3 últimos cadastrados, por título, inscritos de um usuário, eventos com participantes |
+| `InstitucionalRepository` | textos na ordem do id |
+
+### dto (o que trafega na API)
+| Arquivo | O que faz |
+|---|---|
+| `BebidaDTO`, `EventoDTO` | Entrada e saída; `from()` converte entidade em DTO e `aplicar()` copia os campos para a entidade. |
+| `InstitucionalDTO` | Saída dos textos institucionais. |
+| `LoginRequest`, `LoginResponse` | Pedido de login e resposta com token, nome e perfil. |
+| `CadastroRequest` | Cadastro de cliente com as regras de validação. |
+| `MinhaContaResponse` | Ids das favoritas e dos eventos do usuário. |
+| `ResumoResponse` | Números do painel do administrador. |
+| `PesquisaResponse` | Resultado da busca: bebidas e eventos. |
+| `ErroResponse` | Formato padrão de erro. |
+
+### service (regras de negócio)
+| Arquivo | O que faz |
+|---|---|
+| `AuthService` | Login, cadastro, sessão e logout; confere o hash da senha e controla a validade do token. |
+| `BebidaService`, `EventoService` | Listar, pesquisar, criar, alterar, excluir e trocar imagem; lançam 404 se não existir. |
+| `MinhaContaService` | Favoritar e se inscrever, sem duplicar. |
+| `AdminService` | Monta o resumo do painel. |
+| `InstitucionalService` | Lista os textos. |
+| `FileStorageService` | Valida, salva e apaga arquivos de imagem. |
+
+### controller (endpoints)
+| Arquivo | Rotas |
+|---|---|
+| `AuthController` | `/api/auth` (login, cadastro, logout) |
+| `BebidaController` | `/api/bebidas` |
+| `EventoController` | `/api/eventos` |
+| `InstitucionalController` | `/api/institucional` |
+| `PesquisaController` | `/api/pesquisa` |
+| `MinhaContaController` | `/api/minha-conta` (usuário logado) |
+| `AdminController` | `/api/admin` (só administrador) |
+| `TratadorDeErros` | Transforma exceções em respostas JSON com o status certo. |
+
+### config
+| Arquivo | O que faz |
+|---|---|
+| `AuthInterceptor` | Roda antes dos controllers e decide: libera, 401 ou 403. |
+| `AreaLogada`, `SomenteAdmin` | Anotações que marcam o nível de acesso de um controller. |
+| `WebConfig` | Registra o interceptor e publica a pasta `/uploads`. |
+| `SenhaConfig` | Fornece o `PasswordEncoder` (BCrypt). |
+| `UsuariosIniciais` | Cria as contas de demonstração na primeira execução. |
+
+### resources
+| Arquivo | O que faz |
+|---|---|
+| `application.properties` | Porta, conexão PostgreSQL, JPA e limite de upload. |
+| `application-h2.properties` | Perfil sem instalação, com banco em memória. |
+| `data.sql` | Dados de exemplo. |
+| `static/` | Front-end, que só conversa com o back-end pela API. |
+
 ## 9. Perguntas prováveis
 
 **PUT x POST?** POST cria; PUT altera/define um recurso e pode ser repetido sem duplicar (idempotente).
